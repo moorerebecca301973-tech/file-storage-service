@@ -1,0 +1,13 @@
+services:
+  file-service:
+    build: .
+    ports:
+      - "9100:9100"
+    env_file:
+      - .env
+    volumes:
+      - file-service-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  file-service-data:
